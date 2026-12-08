@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1f4d">
+<title>Volley Quest</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+
+:root{--n:#0b1f4d;--n2:#16326e;--b:#7cc0ff;--o:#ff7a1a;--w:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--w);background:radial-gradient(circle at 50% 0,var(--n2),var(--n) 70%);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
+header b{font:900 1.15rem "Arial Black",Impact,sans-serif}header b i{color:var(--o);font-style:normal}
+#mb{background:#ffffff22;border:0;border-radius:99px;color:#fff;font-size:1.2rem;padding:6px 12px;cursor:pointer}
+main{max-width:520px;margin:0 auto;padding:6px 14px 40px}
+section{display:none}section.on{display:block}
+h1{font:900 clamp(2.2rem,11vw,3.4rem)/.95 "Arial Black",Impact,sans-serif;margin:.2em 0;text-align:center;text-shadow:0 4px 0 var(--o)}
+h2{font:900 1.3rem "Arial Black",sans-serif;margin:.4em 0}
+.tag{text-align:center;color:var(--b);font-weight:700;margin:0 0 10px}
+canvas{display:block;margin:auto;border-radius:16px;background:var(--n)}
+#hc,#lc{width:min(100%,360px);height:auto;aspect-ratio:320/300}
+#gc{width:min(100%,50vh,440px);height:auto;aspect-ratio:1;touch-action:none}
+.pn{background:#fff;color:var(--n);border-radius:16px;padding:14px;margin:10px 0}
+.pn.d{background:#ffffff14;color:#fff}
+label{display:block;font-weight:700;margin:10px 0 3px}
+input,select{width:100%;padding:12px;font:inherit;border:2px solid #c9d6ee;border-radius:10px;color:var(--n)}
+.b{display:inline-block;margin:10px 4px 0 0;padding:13px 22px;font:900 1rem "Trebuchet MS",sans-serif;color:#fff;background:var(--o);border:0;border-radius:12px;box-shadow:0 4px 0 #b34a00;cursor:pointer}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 #b34a00}.b.w{background:#fff;color:var(--n);box-shadow:0 4px 0 #9ab}.b.big{width:100%;font-size:1.25rem;padding:16px}
+.z{display:block;width:100%;margin:10px 0;padding:16px;text-align:left;color:#fff;font:inherit;border:0;border-radius:16px;cursor:pointer;box-shadow:0 5px 0 #0006}
+.z b{display:block;font:900 1.25rem "Arial Black",sans-serif}
+.bar{height:10px;background:#ffffff33;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--o)}
+#hud{display:flex;justify-content:space-between;font-weight:800;padding:2px 4px}
+#qb{background:#fff;color:var(--n);border-radius:14px;padding:8px 12px;margin:4px 0 8px;font-size:.88rem;max-height:34vh;overflow:auto}
+#qb p{margin:2px 0 6px;font-weight:700}.op{display:flex;gap:7px;align-items:flex-start;margin:3px 0}
+.op i,.ch{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font:900 .8rem/22px sans-serif;text-align:center;font-style:normal}
+#ctl{display:flex;gap:8px;margin:10px 0}#ctl button{flex:1;padding:16px 0;font:900 1.6rem sans-serif;color:#fff;border:0;border-radius:14px;cursor:pointer;box-shadow:0 4px 0 #0005}
+#fbk{padding:12px;border-radius:12px;margin:8px 0;color:var(--n);font-size:.92rem}#fbk.ok{background:#c8f5d6}#fbk.bad{background:#ffd9d4}
+div.big{font:900 4.5rem/1 "Arial Black",sans-serif;color:var(--o);text-align:center}
+.sv{padding:12px;border-radius:12px;font-weight:700;margin:10px 0}.sv.wait{background:#ffffff22}.sv.ok{background:#c8f5d6;color:#0a6b2c}.sv.bad{background:#ffd9d4;color:#a3201a}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,40px);opacity:0;padding:11px 16px;border-radius:10px;background:#fff;color:var(--n);font-weight:700;transition:.25s;pointer-events:none;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.ok{background:#1b9c4d;color:#fff}#toast.bad{background:#d23a2e;color:#fff}
+ol{padding-left:20px;margin:4px 0}li{margin:3px 0}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}#stats div{background:#eaf2ff;border-radius:10px;padding:8px;font-size:.75rem}#stats b{display:block;font:900 1.5rem "Arial Black",sans-serif;color:var(--o)}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:10px 0}
+.tw{overflow-x:auto;border:2px solid #dbe6fa;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.8rem;white-space:nowrap}th,td{padding:7px 9px;text-align:left;border-bottom:1px solid #e5edfb}
+.cr{display:flex;align-items:center;gap:6px;font-size:.75rem;margin:3px 0}.cr i{display:block;height:14px;background:var(--o);border-radius:4px}
+body.gr header{display:none}body.gr main{max-width:900px}
+@media(max-width:560px){.tools{grid-template-columns:1fr}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+body{background:linear-gradient(180deg,#1f8bff 0,#6a5cff 40%,#ff6fa8 78%,#ffb347 100%) fixed}
+main{position:relative;z-index:1}
+#hc{width:min(100%,430px);aspect-ratio:360/300}
+.fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fl span{position:absolute;bottom:-60px;font-size:2.2rem;opacity:.4;animation:fl 11s linear infinite}
+.fl span:nth-child(1){left:6%}.fl span:nth-child(2){left:24%;animation-delay:2s;font-size:3rem}.fl span:nth-child(3){left:46%;animation-delay:5s}.fl span:nth-child(4){left:66%;animation-delay:1s;font-size:2.8rem}.fl span:nth-child(5){left:84%;animation-delay:6s}
+@keyframes fl{to{transform:translateY(-115vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.fl{display:none}}
+.pn.d{background:#ffffff30}
+#qb{text-align:center}#qb p{margin:2px 0;font-size:1.2rem}
+#s-learn .pn{border:5px solid var(--lc,#ff7a1a)}
+.src{margin-top:10px;padding:10px;background:#eef6ff;border-radius:10px;font-size:.8rem}.src ul{margin:4px 0;padding-left:18px}.src a{color:#1f5fbf;font-weight:700}
+h1{background:linear-gradient(90deg,#ffe14d,#fff,#7cc0ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #ff7a1a)}
+
+.note{font-size:.8rem;text-align:center;opacity:.92;margin:8px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+.chips button{flex:none;padding:8px 12px;border:0;border-radius:99px;font:800 .8rem "Trebuchet MS",sans-serif;background:#ffffff45;color:#fff;cursor:pointer}
+.chips button.on{background:#fff;color:var(--n)}.chips button.dn::after{content:" ✓"}
+#lc{width:min(100%,460px);aspect-ratio:360/300}
+.ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.ac .b{margin:0;padding:10px 14px;font-size:.9rem}
+#cap{background:#fff;color:var(--n);border-radius:12px;padding:10px 12px;font-weight:700;margin:6px 0;min-height:3.2em}
+.stp{cursor:pointer;padding:4px 6px;border-radius:8px}.stp.on{background:#ffe8d4;font-weight:800}
+.seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1;padding:10px 2px;border:0;border-radius:10px;font:800 .85rem "Trebuchet MS",sans-serif;background:#ffffff45;color:#fff;cursor:pointer}.seg button.on{background:#fff;color:var(--n)}
+.ov{position:fixed;inset:0;background:#0b1f4dd9;display:none;align-items:center;justify-content:center;z-index:20;padding:20px}.ov.on{display:flex}.ov .pn{max-width:380px;width:100%;text-align:center}
+.it{padding:8px;border-radius:10px;margin:6px 0;font-size:.88rem}.it.ok{background:#e1f8e9}.it.bad{background:#ffe3df}
+.mb{height:8px;background:#dbe6fa;border-radius:6px;overflow:hidden}.mb i{display:block;height:100%;background:var(--o)}
+.pbtn{background:#ffffff40;border:0;border-radius:10px;color:#fff;font-size:1.1rem;padding:2px 12px;cursor:pointer}
+.b2{display:inline-block;margin-left:4px;padding:3px 10px;border-radius:99px;background:var(--o);color:#fff!important;font-weight:800;font-size:.75rem;text-decoration:none}
+.src ul{padding-left:16px}.src li{margin:6px 0}
+
+.idl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #ffffff40;font-size:.9rem}.idl button{flex:none}
+#ov-id{overflow:auto;align-items:flex-start}#ov-id .pn{margin:auto}#ov-id form{text-align:left}
+.err{color:#d23a2e;font-weight:700;font-size:.85rem;min-height:1.2em;margin:6px 0 0}
+</style></head><body>
+<div class="fl" aria-hidden="true"><span>🏐</span><span>🏐</span><span>🏐</span><span>🏐</span><span>🏐</span></div>
+<header><b>🏐 VOLLEY<i>QUEST</i></b><button id="mb" onclick="tm()" aria-label="Suara">🔊</button></header>
+<main>
+<section id="s-intro" class="on">
+ <canvas id="hc" width="360" height="300"></canvas>
+ <h1>VOLLEY QUEST</h1><p class="tag">Learn Today, Play Better Tomorrow</p>
+ <div class="pn d"><b>Cara main:</b><ol><li>📖 Pelajari 7 teknik di VOLLEY LEARN.</li><li>🏃 VOLLEY RUNNER: geser pemain kiri-kanan untuk menangkap jawaban yang turun.</li><li>💥 SMASH THE ANSWER: smash bola ke jawaban yang benar.</li></ol></div>
+ <button class="b big" onclick="music();show('s-menu');if(!PF.id&&!PF.skip)openId()">MULAI BERMAIN</button>
+ <p class="note">🔒 Nama, kelas, nomor absen, dan data permainan hanya tersimpan di perangkat ini dan tidak dikirim ke server.</p>
+</section>
+
+<section id="s-menu"><div class="pn d" id="pf"></div>
+ <div class="pn d"><b>Tingkat kesulitan soal</b><div class="seg" id="seg"></div></div>
+ <button class="z" style="background:#2f80ed" onclick="openLearn(LI)"><b>📖 A. VOLLEY LEARN</b>7 teknik dengan animasi langkah demi langkah</button>
+ <button class="z" style="background:#e8590c" onclick="pre('run')"><b>🏃 B. VOLLEY RUNNER</b>Geser pemain, tangkap jawaban yang turun</button>
+ <button class="z" style="background:#7b3fe4" onclick="pre('sm')"><b>💥 C. SMASH THE ANSWER</b>Smash bola ke jawaban yang benar</button>
+ <div class="ac"><button class="b w" onclick="srcs()">📚 Sumber belajar</button><button class="b w" onclick="his()">📊 Riwayat</button><button class="b w" onclick="$('ov-r').classList.add('on')">🗑️ Hapus progres</button></div>
+ <p id="pwa" class="note"></p><p id="lsn" class="note"></p>
+ <p class="note">🔒 Nama, kelas, nomor absen, dan data permainan hanya tersimpan di perangkat ini dan tidak dikirim ke server.</p></section>
+
+<section id="s-pre"><h2 id="pt"></h2><div class="pn" id="pi"></div><p class="tag" id="plv"></p>
+ <button class="b big" onclick="newGame(PM)">▶ MULAI</button><button class="b w" onclick="show('s-menu')">Kembali</button></section>
+
+<section id="s-learn"><div class="chips" id="lch"></div><canvas id="lc" width="360" height="300"></canvas>
+ <div class="ac"><button class="b" onclick="lreplay()">⟲ Putar ulang</button><button class="b w" onclick="lprev()">◀ Langkah</button><button class="b w" onclick="lnext()">Langkah ▶</button></div>
+ <div id="cap"></div>
+ <div class="pn" id="li"></div>
+ <div class="ac"><button class="b" id="lk" onclick="mark()"></button><button class="b w" onclick="show('s-menu')">Menu</button><button class="b w" onclick="srcs()">📚 Semua sumber</button></div></section>
+
+<section id="s-src"><h2>SUMBER BELAJAR DAN REFERENSI</h2><div class="pn" id="sl"></div><button class="b w" onclick="show('s-menu')">Kembali ke menu</button></section>
+<section id="s-his"><h2>📊 Riwayat permainan (di perangkat ini)</h2><div class="pn" id="hl"></div><button class="b w" onclick="show('s-menu')">Kembali ke menu</button></section>
+
+<section id="s-game"><div id="hud"></div><div id="qb"></div><canvas id="gc" width="400" height="400"></canvas>
+ <div id="ctl"></div><div id="fbk" hidden></div></section>
+
+<section id="s-res"><h2>Hasil permainan</h2><div class="big" id="sc"></div><div class="tag" id="rst"></div>
+ <div class="pn d" id="rdet"></div><p id="rmsg" style="text-align:center;font-weight:700"></p>
+ <div class="pn" id="rrec"></div><div class="pn" id="rwr"></div><div class="pn rv" id="rv" hidden></div>
+ <button class="b" onclick="newGame(G.m)">MAIN LAGI</button><button class="b w" onclick="openLearn(LI)">PELAJARI MATERI</button>
+ <button class="b w" onclick="$('rv').hidden=!$('rv').hidden">LIHAT PEMBAHASAN</button><button class="b w" onclick="shot()">📸 Simpan gambar hasil</button><button class="b w" onclick="show('s-menu')">KEMBALI KE MENU</button></section>
+</main>
+<div id="ov-p" class="ov"><div class="pn"><h2 style="color:var(--n)">⏸ Permainan dijeda</h2><button class="b big" onclick="pause(false)">▶ Lanjutkan</button><button class="b w big" onclick="pause(false);show('s-menu')">Keluar ke menu</button></div></div>
+<div id="ov-r" class="ov"><div class="pn"><h2 style="color:var(--n)">Hapus semua progres?</h2><p>Identitas (nama, kelas, nomor absen), skor terbaik, bintang, materi yang sudah dipelajari, dan riwayat di perangkat ini akan dihapus. Tindakan ini tidak bisa dibatalkan.</p><button class="b" onclick="resetAll()">Ya, hapus</button><button class="b w" onclick="$('ov-r').classList.remove('on')">Batal</button></div></div>
+<div id="ov-id" class="ov"><div class="pn"><h2 style="color:var(--n)">👤 Identitas pemain</h2><p style="font-size:.85rem">Isi agar namamu tercatat di riwayat permainan. Data hanya tersimpan di perangkat ini dan tidak dikirim ke server.</p>
+<form onsubmit="saveId(event)" novalidate><label for="in-n">Nama</label><input id="in-n" maxlength="40" autocomplete="off" placeholder="contoh: Budi Santoso"><label for="in-k">Kelas</label><input id="in-k" maxlength="12" autocomplete="off" placeholder="contoh: 8A"><label for="in-a">Nomor absen</label><input id="in-a" maxlength="3" inputmode="numeric" autocomplete="off" placeholder="contoh: 7"><p class="err" id="id-err" role="alert"></p><button class="b big" type="submit">Simpan</button></form>
+<button class="b w big" id="id-skip" type="button" onclick="skipId()">Lewati dulu</button></div></div>
+<div id="toast" role="status"></div>
+<script>
+/* ===== kompatibilitas: roundRect untuk browser lama ===== */
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q),ease=q=>q*q*(3-2*q),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const CL=["#2f80ed","#f2994a","#27ae60","#9b51e0"],LVN=["Campur","Mudah","Sedang","Sulit"];
+
+/* ===== penyimpanan lokal (aman bila localStorage tidak tersedia) ===== */
+const ls=(()=>{let ok=false;const mem={};try{localStorage.setItem("__t","1");localStorage.removeItem("__t");ok=true}catch(e){}
+ return{ok,get(k){try{const v=ok?JSON.parse(localStorage.getItem(k)):mem[k];return v??null}catch(e){return mem[k]??null}},set(k,v){mem[k]=v;if(ok)try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){delete mem[k];if(ok)try{localStorage.removeItem(k)}catch(e){}}}})();
+const freshPF=()=>({stars:0,best:{},learned:[],hist:[],id:null,skip:false});
+let PF=Object.assign(freshPF(),ls.get("vq2_pf")||{}),SET=Object.assign({mute:false,level:-1},ls.get("vq2_set")||{});
+const svpf=()=>ls.set("vq2_pf",PF),svset=()=>ls.set("vq2_set",SET);
+let scr="s-intro",G=null,last=0,PM="run";
+function show(id){scr=id;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));scrollTo(0,0);if(id=="s-menu")menu()}
+function toast(m,t){const e=$("toast");e.textContent=m;e.className="show "+(t||"");clearTimeout(toast.t);toast.t=setTimeout(()=>e.className="",3500)}
+
+/* ===== suara ===== */
+let AC,mute=!!SET.mute,mi=null;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}}
+function tone(f,d,ty,s,v){if(!AC)return;const n=AC.currentTime+(s||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.15,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}
+function snd(t){if(mute)return;ac();({hit:()=>{tone(200,.15,"square",0,.22);tone(90,.2,"sine",0,.3)},jump:()=>{tone(300,.18,"triangle");tone(520,.14,"triangle",.07)},ok:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.18,"triangle",i*.09)),bad:()=>{tone(160,.3,"sawtooth",0,.12);tone(110,.3,"sawtooth",.15,.12)}})[t]()}
+function music(){if(mi||mute)return;ac();let k=0;const N=[262,330,392,330,294,349,440,349,262,330,392,523,494,392,330,294];mi=setInterval(()=>{if(AC&&AC.state=="running"&&!document.hidden)tone(N[k++%16],.22,"triangle",0,.035)},280)}
+function tm(){mute=!mute;SET.mute=mute;svset();$("mb").textContent=mute?"🔇":"🔊";if(mute){clearInterval(mi);mi=null}else music()}
+$("mb").textContent=mute?"🔇":"🔊";
+
+/* ===== gambar: pemain (mengembalikan posisi sendi), bola, lapangan ===== */
+function pl(c,x,y,s,p,jc){const R=a=>a*Math.PI/180,P=(o,a,l)=>[o[0]+Math.sin(R(a))*l*s,o[1]+Math.cos(R(a))*l*s];
+ const ext=Math.max(28*Math.cos(R(p[6]))+28*Math.cos(R(p[7])),28*Math.cos(R(p[8]))+28*Math.cos(R(p[9])));
+ const h=[x,y-(ext+p[1])*s],sh=[h[0]+Math.sin(R(p[0]))*38*s,h[1]-Math.cos(R(p[0]))*38*s],J={h,sh};
+ c.lineCap="round";c.lineJoin="round";
+ const lb=(o,u,l,w,cl,a,b)=>{const m=P(o,u,a),e=P(m,l,b);c.strokeStyle=cl;c.lineWidth=w*s;c.beginPath();c.moveTo(o[0],o[1]);c.lineTo(m[0],m[1]);c.lineTo(e[0],e[1]);c.stroke();return[m,e]};
+ const a2=lb(sh,p[4],p[5],8,"#b87a50",26,24),l2=lb(h,p[8],p[9],10,"#b87a50",28,28);
+ c.strokeStyle=jc||"#ff7a1a";c.lineWidth=22*s;c.beginPath();c.moveTo(h[0],h[1]);c.lineTo(sh[0],sh[1]);c.stroke();
+ c.strokeStyle="#0b1f4d";c.lineWidth=24*s;c.beginPath();c.moveTo(h[0],h[1]);c.lineTo(h[0]+(sh[0]-h[0])*.28,h[1]+(sh[1]-h[1])*.28);c.stroke();
+ const l1=lb(h,p[6],p[7],10,"#e0a577",28,28);J.k=l1[0];J.f=l1[1];
+ c.fillStyle="#fff";[l1[1],l2[1]].forEach(f=>{c.beginPath();c.ellipse(f[0]+3*s,f[1],8*s,4*s,0,0,7);c.fill()});
+ const hd=[sh[0]+Math.sin(R(p[0]))*13*s,sh[1]-Math.cos(R(p[0]))*13*s];J.hd=hd;
+ c.fillStyle="#e0a577";c.beginPath();c.arc(hd[0],hd[1],11*s,0,7);c.fill();
+ c.fillStyle="#0b1f4d";c.beginPath();c.arc(hd[0]-2*s,hd[1]-1*s,11.5*s,Math.PI*.95,Math.PI*2.05);c.fill();c.fillRect(hd[0]+4*s,hd[1]-1*s,2.5*s,2.5*s);
+ const a1=lb(sh,p[2],p[3],8,"#e0a577",26,24);J.h1=a1[1];J.h2=a2[1];return J}
+function ball(c,x,y,r,rot){c.save();c.translate(x,y);c.rotate(rot||0);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,7);c.fill();c.lineWidth=r*.15;c.strokeStyle="#1f5fbf";c.stroke();
+ for(let i=0;i<3;i++){c.rotate(2.094);c.strokeStyle=i==1?"#f6b21a":"#1f5fbf";c.beginPath();c.arc(r*.95,0,r*.9,2.3,4);c.stroke()}c.restore()}
+function net(c,x,gy){c.fillStyle="#fff";c.fillRect(x-2,gy-125,4,125);c.fillStyle="#ffffff40";c.fillRect(x-3,gy-112,6,62);c.fillStyle="#fff";c.fillRect(x-3,gy-114,6,5)}
+const PAL=[["#35b6ff","#ffd36e","#ff5f6d"],["#7b61ff","#ff9ad5","#ffd23f"],["#00c9a7","#ffe27a","#ff7a1a"],["#ff7a1a","#ffd36e","#ff3d71"],["#2f80ed","#9be7ff","#ffd23f"],["#c850c0","#ffcc70","#00b3ff"],["#16a085","#f9e79f","#e74c3c"]];
+function bg(c,W,H,gy,pi,t){const p=PAL[pi%7],g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle=p[2];c.beginPath();c.arc(W*.8,gy*.3,28,0,7);c.fill();
+ c.fillStyle="#ffffffd0";[[.15,.22],[.45,.12],[.62,.34]].forEach(([x,y])=>{const a=W*x,b=gy*y+10;c.beginPath();c.arc(a,b,12,0,7);c.arc(a+15,b-5,16,0,7);c.arc(a+31,b,11,0,7);c.fill()});
+ for(let i=0;i<W/18;i++){c.fillStyle=["#ff5f6d","#ffd23f","#ffffff","#2f80ed","#27ae60"][i%5];c.beginPath();c.arc(i*18+9,gy-14+(i%3)*3,7,0,7);c.fill()}
+ c.fillStyle="#f29a45";c.fillRect(0,gy,W,H-gy);c.fillStyle="#ffffffaa";c.fillRect(0,gy+14,W,3);
+ if(t!=null){c.font="24px serif";c.textAlign="center";[[.3,.35],[.55,.2],[.85,.5]].forEach(([x,y],i)=>c.fillText("🏐",W*x,gy*y+Math.sin(t/500+i*2)*10))}}
+
+/* ===== MATERI: 7 teknik, tiap teknik punya animasi langkah sendiri =====
+ pose = [badan miring, loncat, lengan depan(atas,bawah), lengan belakang, kaki depan, kaki belakang]; bola b = posisi relatif pemain */
+const PA=[25,0,-70,-60,-80,-70,45,-30,40,-25],PB=[-8,40,175,175,150,100,-10,-40,-5,-30],PL=[15,0,60,70,70,80,40,-20,35,-15],BR=[8,0,40,125,40,125,30,-15,25,-10],BK=[0,35,175,178,172,178,5,-20,0,-25],OC=[0,25,175,175,-100,-150,-8,-30,-3,-25];
+const SRC={
+ kem8:{c:"Kementerian Pendidikan dan Kebudayaan Republik Indonesia. Buku Siswa Pendidikan Jasmani, Olahraga, dan Kesehatan Kelas VIII SMP/MTs. Jakarta: Kemendikbud. (Tahun terbit: lihat halaman hak cipta buku.)",u:"https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/k13/bukusiswa/Kelas%208%20PJOK%20BS%20press.pdf",n:"Daftar isinya memuat gerak spesifik passing dan servis atas bola voli."},
+ fivb:{c:"Fédération Internationale de Volleyball (FIVB). 2025. Official Volleyball Rules 2025–2028. Lausanne: FIVB.",u:"https://www.fivb.com/volleyball/the-game/official-volleyball-rules/",n:"Aturan resmi permainan, termasuk servis, serangan, dan blok."},
+ ram:{c:"Ramara, A. D., Sistiasih, V. S., Jariono, G., & Nugroho, H. (2025). Analisis Keterampilan Teknik Dasar Bola Voli pada Club Bola Voli Putra Meteor Dermolo Jepara. Jurnal Porkes, 8(2), 599–611. Program Studi Pendidikan Jasmani, Universitas Muhammadiyah Surakarta/Universitas Hamzanwadi. DOI: 10.29408/porkes.v8i2.29635.",u:"https://doi.org/10.29408/porkes.v8i2.29635",n:"Artikel ilmiah tentang servis atas, passing atas, dan smash."},
+ mod:{c:"Kementerian Pendidikan dan Kebudayaan Republik Indonesia (2020). Modul PJOK Kelas X KD 3.1 dan Kelas XI KD 3.1: Permainan Bola Voli.",u:null,n:"Sumber dari daftar guru. Tautan resminya tidak tersedia di sini; cari di situs resmi Kemendikbud/Kemendikdasmen."}};
+const T=[
+{n:"Servis bawah",ic:"🎯",px:60,nx:240,src:["mod","fivb"],
+ def:"Servis yang dilakukan dengan mengayunkan tangan dari belakang ke depan untuk memukul bagian bawah bola. Servis adalah pukulan pertama untuk memulai permainan.",
+ tuj:"Memulai permainan dan memasukkan bola melewati net ke area lawan. Teknik ini paling mudah dipelajari pemula.",
+ awal:"Berdiri menghadap net di belakang garis akhir, satu kaki di depan, lutut sedikit ditekuk, bola dipegang tangan yang tidak memukul di depan badan.",
+ kes:["Memukul bagian samping bola sehingga arahnya melenceng.","Ayunan terlalu pendek sehingga bola tidak melewati net.","Bola dipegang terlalu jauh dari badan."],
+ tips:["Pandang bola dan arah sasaran.","Pukul tepat di bagian bawah bola.","Mulai latihan dari jarak dekat net."],
+ steps:[
+ {t:"Berdiri dengan satu kaki di depan; pegang bola dengan tangan yang tidak memukul.",p:[5,0,65,75,10,5,18,5,-18,-5],b:[52,-30],l:[["h1","Tangan kiri memegang bola"],["ft","Satu kaki di depan"]]},
+ {t:"Ayunkan tangan pemukul ke belakang.",p:[8,0,65,75,-45,-40,18,5,-18,-5],b:[52,-30],l:[["h2","Ayun ke belakang"],["kn","Lutut sedikit ditekuk"]]},
+ {t:"Ayunkan ke depan dan pukul bagian bawah bola dengan telapak atau kepalan tangan.",p:[12,0,20,30,75,80,20,10,-10,-5],b:[56,-30],l:[["h2","Pukul bagian bawah bola"],["ba","Bola"]]},
+ {t:"Ikuti gerakan ke depan; arahkan bola melewati net menuju area lawan.",p:[14,0,20,30,105,100,22,10,-10,-5],b:[200,-115],l:[["ba","Bola melewati net"],["h2","Tangan mengikuti ke depan"]]}]},
+{n:"Servis atas",ic:"🚀",px:60,nx:240,src:["kem8","ram","fivb"],
+ def:"Servis dengan melambungkan bola ke atas lalu memukulnya dengan telapak tangan di atas kepala.",
+ tuj:"Memasukkan bola ke area lawan dengan pukulan yang lebih keras dan terarah dibanding servis bawah.",
+ awal:"Berdiri menghadap lapangan lawan di belakang garis akhir, kaki dibuka selebar bahu, bola dipegang satu tangan di depan badan.",
+ kes:["Lambungan bola terlalu rendah, tidak lurus, atau ke belakang.","Memukul dengan jari atau pergelangan yang lemas.","Menginjak garis akhir saat memukul bola."],
+ tips:["Lambungkan bola lurus ke atas sedikit di depan bahu pemukul.","Pukul dengan telapak tangan yang kuat dan tegang.","Latih lambungan dulu tanpa memukul."],
+ steps:[
+ {t:"Berdiri menghadap lapangan lawan; pegang bola di depan badan.",p:[0,0,60,70,15,10,6,0,-6,0],b:[48,-26],l:[["h1","Bola di tangan kiri"],["ft","Kaki selebar bahu"]]},
+ {t:"Lambungkan bola ke atas dengan satu tangan.",p:[0,0,170,175,-70,-110,6,0,-6,0],b:[14,-118],l:[["ba","Lambungkan lurus ke atas"],["h1","Tangan lurus ke atas"]]},
+ {t:"Tarik tangan pemukul ke belakang.",p:[-2,0,165,170,-100,-170,6,0,-6,0],b:[14,-122],l:[["h2","Tarik tangan ke belakang"],["ba","Bola di titik tertinggi"]]},
+ {t:"Pukul bola dengan telapak tangan.",p:[8,0,60,70,170,178,5,0,-5,0],b:[16,-98],l:[["h2","Pukul dengan telapak tangan"],["ba","Bola"]]},
+ {t:"Arahkan bola ke area permainan lawan.",p:[12,0,60,70,110,100,8,0,-4,0],b:[200,-130],l:[["ba","Melewati net ke area lawan"]]}]},
+{n:"Passing bawah",ic:"🙌",px:80,nx:330,src:["kem8","mod"],
+ def:"Teknik menerima atau mengoper bola menggunakan kedua lengan bagian bawah yang dirapatkan.",
+ tuj:"Menerima servis dan serangan lawan, serta mengoper bola ke teman atau ke arah yang diinginkan.",
+ awal:"Kaki dibuka selebar bahu, lutut ditekuk, badan condong sedikit ke depan, kedua tangan di depan badan.",
+ kes:["Lengan terpisah atau siku menekuk.","Mengayun lengan terlalu besar sehingga arah bola sulit dikendalikan.","Bola mengenai ujung jari, bukan lengan bawah."],
+ tips:["Bergerak ke arah bola lebih dulu, baru atur lengan.","Dorong bola dengan kaki dan badan.","Arahkan bidang lengan ke sasaran."],
+ steps:[
+ {t:"Berdiri dengan kaki selebar bahu, tekuk lutut, condongkan badan sedikit ke depan.",p:[18,0,25,15,20,10,30,-5,22,-10],b:[140,-150],l:[["kn","Lutut ditekuk"],["sh","Badan condong ke depan"]]},
+ {t:"Satukan kedua tangan dan luruskan lengan.",p:[18,0,45,40,45,40,30,-5,22,-10],b:[110,-105],l:[["h1","Lengan lurus dan rapat"],["kn","Lutut tetap ditekuk"]]},
+ {t:"Kenakan bola pada lengan bawah, bukan ujung jari.",p:[15,0,52,50,52,50,26,-5,20,-8],b:[44,-22],l:[["ba","Bola kena lengan bawah"],["h1","Lengan sebagai bidang pantul"]]},
+ {t:"Dorong bola dengan bantuan gerakan kaki dan badan.",p:[6,0,70,70,70,70,8,0,4,0],b:[70,-155],l:[["kn","Luruskan lutut, dorong"],["ba","Bola naik ke teman"]]}]},
+{n:"Passing atas",ic:"🖐️",px:80,nx:330,src:["kem8","ram","mod"],
+ def:"Teknik mengoper bola menggunakan ujung jari-jari kedua tangan di atas depan kepala.",
+ tuj:"Memberikan umpan yang akurat kepada teman yang akan melakukan smash.",
+ awal:"Kaki dibuka selebar bahu, lutut sedikit ditekuk, kedua tangan di depan atas dahi dengan jari dibentuk seperti mangkuk.",
+ kes:["Jari kaku sehingga bola mengenai telapak tangan.","Badan tidak berada di bawah bola.","Bola ditahan terlalu lama."],
+ tips:["Posisikan badan di bawah bola lebih dulu.","Jari lentur seperti mangkuk, sentuhan cepat.","Dorong dengan seluruh tubuh, termasuk kaki."],
+ steps:[
+ {t:"Berdiri dengan kaki selebar bahu dan tekuk lutut sedikit.",p:[5,0,140,175,140,175,18,-8,10,-8],b:[20,-185],l:[["kn","Lutut sedikit ditekuk"],["hd","Pandang bola"]]},
+ {t:"Posisikan kedua tangan di depan atas dahi.",p:[5,0,140,175,140,175,18,-8,10,-8],b:[16,-150],l:[["h1","Tangan di atas dahi"]]},
+ {t:"Bentuk jari-jari seperti mangkuk dan sentuh bola dengan ujung jari.",p:[3,0,150,176,150,176,14,-6,8,-6],b:[14,-112],l:[["h1","Jari seperti mangkuk"],["ba","Sentuh dengan ujung jari"]]},
+ {t:"Dorong bola ke atas atau ke arah teman.",p:[0,0,172,178,172,178,2,0,-2,0],b:[50,-190],l:[["kn","Luruskan kaki, dorong"],["ba","Bola ke teman"]]}]},
+{n:"Smash",ic:"💥",px:70,nx:240,src:["ram","mod","fivb"],
+ def:"Pukulan keras dan tajam yang diarahkan ke area permainan lawan untuk memperoleh angka.",
+ tuj:"Menyerang dan mencetak angka dengan memukul bola ke area kosong lawan.",
+ awal:"Berdiri beberapa langkah dari net menghadap net, lutut sedikit ditekuk, mata mengikuti bola umpan.",
+ kes:["Melompat terlalu dekat net sehingga menyentuh net.","Memukul bola terlambat atau terlalu di belakang kepala.","Mendarat dengan kaki kaku atau satu kaki."],
+ tips:["Atur langkah awalan agar tidak terlalu dekat net.","Ayunkan kedua lengan saat melompat.","Pukul di titik tertinggi dengan telapak tangan terbuka."],
+ steps:[
+ {t:"Ambil posisi siap dan perhatikan bola umpan.",p:[8,0,40,45,-20,-10,12,0,-12,-5],b:[30,-178],l:[["ba","Bola umpan dari teman"],["hd","Mata ke bola"]]},
+ {t:"Lakukan langkah awalan menuju bola, tekuk lutut untuk tolakan.",p:PA,dx:25,b:[48,-175],l:[["kn","Lutut ditekuk untuk tolakan"],["h2","Lengan ayun ke belakang"]]},
+ {t:"Tolakkan kedua kaki untuk melompat dan tarik tangan pemukul ke belakang.",p:[0,35,175,175,-100,-150,-8,-35,-3,-28],dx:40,b:[72,-165],l:[["kn","Tolak dengan dua kaki"],["h2","Tangan pemukul ke belakang"]]},
+ {t:"Pukul bola pada titik tertinggi menggunakan telapak tangan terbuka.",p:PB,dx:45,b:[81,-108],l:[["h2","Pukul di titik tertinggi"],["ba","Telapak tangan terbuka"]]},
+ {t:"Arahkan bola ke area kosong lawan, lalu mendarat dengan dua kaki dan lutut sedikit ditekuk.",p:PL,dx:70,b:[200,-30],l:[["kn","Mendarat, lutut ditekuk"],["ba","Bola ke area kosong lawan"]]}]},
+{n:"Blocking",ic:"🧱",px:190,nx:250,ox:305,opp:1,src:["fivb","mod"],
+ def:"Teknik membendung atau menghalangi serangan (smash) lawan di dekat net dengan melompat dan mengangkat kedua tangan.",
+ tuj:"Menghentikan atau memperlambat bola serangan lawan agar jatuh di lapangan lawan, sekaligus menjadi lapis pertahanan pertama.",
+ awal:"Berdiri menghadap net dekat net (tidak menyentuh net), kaki selebar bahu, lutut ditekuk, tangan di depan dada.",
+ kes:["Menyentuh net saat melompat atau mendarat.","Melompat terlalu cepat atau terlalu lambat dari penyerang.","Jari menutup atau lengan menekuk sehingga bidang bendungan sempit."],
+ tips:["Perhatikan gerakan penyerang dan pengumpan.","Lompat tegak lurus ke atas, jari dibuka renggang.","Mendarat seimbang dengan dua kaki."],
+ steps:[
+ {t:"Berdiri menghadap net dengan kaki selebar bahu dan lutut ditekuk; tangan di depan dada.",p:BR,b:[84,-172],o:PA,l:[["kn","Lutut ditekuk"],["h1","Tangan di depan dada"]]},
+ {t:"Perhatikan gerakan pemain lawan yang akan melakukan smash.",p:BR,b:[82,-150],o:OC,l:[["hd","Mata ke penyerang"]]},
+ {t:"Lompat dengan dua kaki dan luruskan kedua tangan ke atas dengan jari terbuka.",p:BK,b:[80,-108],o:PB,l:[["h1","Tangan lurus ke atas, jari terbuka"],["kn","Tolak dengan dua kaki"]]},
+ {t:"Arahkan telapak tangan ke area permainan lawan untuk membendung bola.",p:BK,b:[18,-132],o:PB,l:[["h1","Telapak menghadap lapangan lawan"],["ba","Bola terbendung"]]},
+ {t:"Mendarat dengan kedua kaki secara seimbang.",p:[10,0,60,100,60,100,25,-12,20,-10],b:[72,38],o:PL,l:[["kn","Mendarat dua kaki, seimbang"],["ba","Bola jatuh di area lawan"]]}]},
+{n:"Dig",ic:"🛟",px:60,nx:270,ox:315,opp:1,src:["mod","fivb"],
+ def:"Teknik pertahanan untuk menyelamatkan bola dari serangan keras lawan agar bola tetap dapat dimainkan oleh tim.",
+ tuj:"Menjaga bola tetap hidup setelah smash atau pukulan keras lawan, lalu mengarahkannya ke teman satu tim.",
+ awal:"Posisi siap rendah: kaki lebih lebar dari bahu, lutut ditekuk, berat badan di depan, kedua lengan di depan badan.",
+ kes:["Berdiri terlalu tegak sehingga lambat bergerak.","Mengayun lengan dan bukan mengarahkan bidang lengan.","Terlambat bergerak karena pandangan tidak mengikuti bola."],
+ tips:["Tetap rendah dan lihat bola sampai menyentuh lengan.","Terima bola di depan tubuh.","Arahkan bidang lengan ke teman (pengumpan)."],
+ steps:[
+ {t:"Bersiap dengan posisi lutut ditekuk dan tubuh rendah.",p:[28,0,38,40,36,38,55,-45,48,-40],b:[236,-172],o:PA,l:[["kn","Lutut ditekuk, tubuh rendah"],["h1","Lengan di depan badan"]]},
+ {t:"Perhatikan arah datangnya bola.",p:[28,0,38,40,36,38,55,-45,48,-40],b:[222,-108],o:PB,l:[["hd","Lihat arah bola"]]},
+ {t:"Gerakkan badan menuju arah bola.",p:[30,0,45,45,45,45,50,-40,40,-35],dx:22,b:[140,-85],o:PL,l:[["ft","Langkah ke arah bola"],["ba","Bola datang"]]},
+ {t:"Terima bola menggunakan kedua lengan bawah.",p:[24,0,62,62,62,62,42,-30,35,-25],dx:25,b:[76,-20],o:PL,l:[["h1","Terima dengan lengan bawah"],["ba","Bola"]]},
+ {t:"Arahkan bola agar tetap dapat dijangkau teman satu tim.",p:[10,0,80,78,80,78,20,-10,15,-8],dx:25,b:[98,-150],o:PL,l:[["ba","Bola naik ke teman"],["kn","Dorong dengan kaki"]]},
+ {t:"Jika bola terlalu jauh, jatuhkan atau luncurkan tubuh dengan aman.",p:[78,0,100,95,95,90,-72,-62,-82,-70],dx:60,b:[160,-30],o:PL,l:[["sh","Badan meluncur"],["h1","Lengan menjangkau bola"]]}]}];
+T.forEach(t=>t.steps.forEach(s=>{s.dx=s.dx||0}));
+
+/* ===== BANK SOAL: 36 soal (12 mudah, 12 sedang, 12 sulit); jawaban benar ditulis pertama lalu diacak saat bermain =====
+ [soal, benar, [salah,salah,salah], pembahasan, level 0-2, materi (indeks T)] */
+const Q=[
+["Servis dilakukan dari belakang garis ....","Akhir",["Samping","Tengah","Depan"],"Servis dilakukan dari belakang garis akhir lapangan.",0,[0,1]],
+["Bola servis harus melewati ... ke area lawan.","Net",["Tiang","Garis","Bangku"],"Bola servis harus melewati net dan masuk ke area permainan lawan.",0,[0,1]],
+["Servis bawah memukul bagian ... bola.","Bawah",["Atas","Samping","Tengah"],"Servis bawah memukul bagian bawah bola dengan telapak atau kepalan tangan.",0,[0]],
+["Servis atas memukul bola dengan ... tangan.","Telapak",["Punggung","Siku","Jari"],"Pada servis atas, bola dipukul dengan telapak tangan.",0,[1]],
+["Passing bawah memakai ... bawah yang dirapatkan.","Lengan",["Jari","Kepala","Lutut"],"Passing bawah memakai kedua lengan bawah yang dirapatkan.",0,[2]],
+["Saat passing bawah, lutut ....","Ditekuk",["Lurus","Menyilang","Terangkat"],"Lutut ditekuk dan badan condong sedikit ke depan agar mudah mendorong bola.",0,[2]],
+["Passing atas memakai ... jari.","Ujung",["Punggung","Siku","Kepalan"],"Bola disentuh dengan ujung jari kedua tangan.",0,[3]],
+["Jari saat passing atas dibentuk seperti ....","Mangkuk",["Kepalan","Papan","Cakar"],"Jari dibentuk seperti mangkuk agar bola terkendali.",0,[3]],
+["Pukulan keras dan tajam ke area lawan disebut ....","Smash",["Passing","Servis","Umpan"],"Smash adalah pukulan keras dan tajam untuk memperoleh angka.",0,[4]],
+["Teknik membendung smash di dekat net disebut ....","Blocking",["Servis","Dig","Passing"],"Blocking membendung serangan lawan di dekat net.",0,[5]],
+["Teknik menyelamatkan bola dari smash lawan disebut ....","Dig",["Servis","Blocking","Umpan"],"Dig menyelamatkan bola dari serangan keras lawan agar tetap dapat dimainkan.",0,[6]],
+["Passing atas dipakai untuk memberi ... kepada teman.","Umpan",["Hukuman","Servis","Tendangan"],"Passing atas dipakai untuk mengumpan teman yang akan melakukan smash.",0,[3]],
+["Smash memukul bola pada titik ....","Tertinggi",["Terendah","Terdekat","Terjauh"],"Bola dipukul pada titik tertinggi dengan telapak tangan terbuka.",1,[4]],
+["Sebelum melompat untuk smash, pemain melakukan ....","Awalan",["Servis","Bendungan","Umpan"],"Smash diawali langkah awalan menuju bola, lalu tolakan dua kaki.",1,[4]],
+["Blocking dilakukan di dekat ....","Net",["Garis","Bangku","Tiang"],"Pemblok berada di dekat net untuk menghalau serangan lawan.",1,[5]],
+["Saat blocking, jari-jari tangan dibuka ....","Renggang",["Terkepal","Terlipat","Menyilang"],"Jari dibuka renggang agar bidang bendungan lebih luas.",1,[5]],
+["Posisi tubuh saat dig sebaiknya ....","Rendah",["Tinggi","Jinjit","Tegak"],"Tubuh rendah dengan lutut ditekuk membuat pemain siap bergerak dan menerima bola.",1,[6]],
+["Passing bawah didorong dengan bantuan kaki dan ....","Badan",["Kepala","Siku","Jari"],"Dorongan berasal dari kaki dan badan, bukan ayunan lengan.",1,[2]],
+["Ayunan tangan servis bawah dimulai dari ....","Belakang",["Atas","Samping","Depan"],"Tangan pemukul diayun dari belakang ke depan.",1,[0]],
+["Servis atas diawali dengan ... bola ke atas.","Melambungkan",["Menangkap","Menendang","Menahan"],"Bola dilambungkan ke atas, lalu dipukul dengan telapak tangan.",1,[1]],
+["Pada passing atas, tangan berada di depan ....","Dahi",["Perut","Lutut","Pinggang"],"Tangan diposisikan di depan atas dahi dengan jari seperti mangkuk.",1,[3]],
+["Dig paling sering dipakai untuk menerima ....","Smash",["Umpan","Pergantian","Lambungan"],"Dig menyelamatkan bola dari smash atau pukulan keras lawan.",1,[6]],
+["Saat blocking, kedua tangan diluruskan ke ....","Atas",["Bawah","Belakang","Samping"],"Kedua tangan lurus ke atas dengan telapak menghadap lapangan lawan.",1,[5]],
+["Setelah memukul bola, tangan servis bawah mengikuti gerakan ke ....","Depan",["Belakang","Lantai","Pinggang"],"Gerak lanjutan ke depan membantu bola mengarah melewati net.",1,[0]],
+["Passing bawah bertumpu pada dorongan kaki, bukan ayunan ....","Lengan",["Kaki","Badan","Lutut"],"Mengayun lengan membuat arah bola sulit dikendalikan.",2,[2]],
+["Pada passing atas, sentuhan bola harus ....","Singkat",["Lama","Dipegang","Ditahan"],"Bola harus dipantulkan, bukan dipegang atau ditahan.",2,[3]],
+["Smash terlalu dekat net berisiko ... net.","Menyentuh",["Menghindari","Menunduk","Mengabaikan"],"Melompat terlalu dekat net membuat tubuh mudah menyentuh net.",2,[4]],
+["Pemblok memperhatikan gerakan ....","Penyerang",["Penonton","Wasit","Bangku"],"Pemblok membaca gerakan penyerang agar melompat pada waktu yang tepat.",2,[5]],
+["Saat blocking, telapak tangan menghadap ke ... lawan.","Lapangan",["Tanah","Penonton","Langit"],"Telapak tangan diarahkan ke lapangan lawan.",2,[5]],
+["Jika bola dig terlalu jauh, pemain dapat ... dengan aman.","Meluncur",["Berhenti","Menunggu","Berteriak"],"Bila bola jauh, pemain boleh menjatuhkan atau meluncurkan tubuh dengan aman.",2,[6]],
+["Hasil dig sebaiknya mudah dijangkau oleh ....","Teman",["Wasit","Lawan","Penonton"],"Bola diarahkan agar teman satu tim dapat melanjutkan permainan.",2,[6]],
+["Saat servis, kaki tidak boleh menginjak garis ....","Akhir",["Net","Tiang","Antena"],"Pemservis tidak boleh menginjak garis akhir atau masuk lapangan saat memukul bola.",2,[0,1]],
+["Mendarat setelah smash dengan lutut ....","Ditekuk",["Terkunci","Lurus","Terangkat"],"Lutut sedikit ditekuk membantu menyerap beban pendaratan.",2,[4]],
+["Pada passing bawah, lengan dibentuk menjadi bidang ....","Pantul",["Pukul","Tangkap","Lempar"],"Lengan yang lurus dan rapat menjadi bidang pantul bola.",2,[2]],
+["Pada passing atas, badan diposisikan di ... bola.","Bawah",["Atas","Samping","Belakang"],"Badan berada di bawah bola agar dorongan tepat ke atas atau ke arah teman.",2,[3]],
+["Servis atas memukul bola di ... kepala.","Atas",["Bawah","Samping","Belakang"],"Servis atas memukul bola di atas kepala dengan telapak tangan.",2,[1]]];
+
+/* ===== menu, profil, pengaturan ===== */
+const idLine=()=>PF.id?`<div class="idl"><span>👤 <b>${esc(PF.id.n)}</b> · Kelas ${esc(PF.id.k)} · No. ${esc(PF.id.a)}</span><button class="pbtn" onclick="openId()" aria-label="Ubah identitas">✏️ Ubah</button></div>`:`<div class="idl"><span>👤 Identitas belum diisi</span><button class="pbtn" onclick="openId()">✏️ Isi</button></div>`;
+function menu(){const n=PF.learned.length;
+ $("pf").innerHTML=`<b>🏐 Profil pemain</b><br>⭐ Total bintang: <b>${PF.stars}</b> · Skor terbaik: Runner <b>${PF.best.run??"-"}</b>, Smash <b>${PF.best.sm??"-"}</b><br>Materi dipelajari: <b>${n}/7</b><div class="bar"><i style="width:${n/7*100}%"></i></div>${idLine()}`;
+ $("seg").innerHTML=LVN.map((x,i)=>`<button class="${SET.level==i-1?"on":""}" onclick="setLv(${i-1})">${x}</button>`).join("");
+ $("lsn").textContent=ls.ok?"":"⚠️ Penyimpanan browser tidak tersedia: progres hanya tersimpan selama halaman terbuka."}
+function setLv(v){SET.level=v;svset();menu()}
+function openId(){const d=PF.id||{};$("in-n").value=d.n||"";$("in-k").value=d.k||"";$("in-a").value=d.a||"";$("id-err").textContent="";$("id-skip").textContent=PF.id?"Batal":"Lewati dulu";$("ov-id").classList.add("on");setTimeout(()=>{try{$("in-n").focus()}catch(e){}},60)}
+function saveId(e){e.preventDefault();const n=$("in-n").value.trim().replace(/\s+/g," "),k=$("in-k").value.trim().replace(/\s+/g," "),a=$("in-a").value.trim(),er=$("id-err");
+ if(n.length<2){er.textContent="Nama minimal 2 huruf.";return}
+ if(!k){er.textContent="Kelas belum diisi.";return}
+ if(!/^\d{1,3}$/.test(a)||+a<1){er.textContent="Nomor absen harus berupa angka, contoh: 7.";return}
+ PF.id={n,k,a:String(+a)};PF.skip=false;svpf();$("ov-id").classList.remove("on");menu();if(scr=="s-his")his();toast("Identitas disimpan.","ok")}
+function skipId(){if(!PF.id){PF.skip=true;svpf()}$("ov-id").classList.remove("on");menu()}
+function resetAll(){PF=freshPF();ls.del("vq2_pf");svpf();$("ov-r").classList.remove("on");menu();toast("Progres dihapus.","ok")}
+function his(){const h=PF.hist,me=PF.id;
+ $("hl").innerHTML=(me?`<p style="margin-top:0">👤 <b>${esc(me.n)}</b> · Kelas ${esc(me.k)} · No. ${esc(me.a)}</p>`:`<p style="margin-top:0">👤 Identitas belum diisi. <button class="b w" style="margin:0 0 0 4px;padding:6px 12px" onclick="openId()">Isi identitas</button></p>`)
+ +(h.length?`<div class="tw"><table><tr><th>Tanggal</th><th>Nama</th><th>Kelas</th><th>No</th><th>Mode</th><th>Level</th><th>Skor</th><th>B/S</th><th>Durasi</th></tr>${h.map(x=>`<tr><td>${esc(new Date(x.d).toLocaleString("id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}))}</td><td>${esc(x.n||"-")}</td><td align=center>${esc(x.k||"-")}</td><td align=center>${esc(x.a||"-")}</td><td align=center>${x.m=="run"?"Runner":"Smash"}</td><td align=center>${LVN[x.l+1]}</td><td align=center><b>${x.s}</b></td><td align=center>${x.b}/${x.w}</td><td align=center>${x.du}s</td></tr>`).join("")}</table></div><p class="note" style="color:var(--n)">Menampilkan 30 permainan terakhir.</p>`:"Belum ada riwayat. Mainkan satu permainan dulu.");show("s-his")}
+function srcs(){const ids=Object.keys(SRC);$("sl").innerHTML=`<p style="font-size:.85rem">Daftar pustaka gabungan (tanpa sumber berulang). Teks sumber dapat dibaca tanpa internet; tombol <b>Buka Sumber</b> memerlukan internet.</p><ol>`+ids.map(id=>{const s=SRC[id],use=T.filter(t=>t.src.includes(id)).map(t=>t.n).join(", ");return `<li style="margin:10px 0">${esc(s.c)}<br><small>Dipakai untuk: ${esc(use)}. ${esc(s.n)}</small><br>${s.u?`<a class="b2" href="${s.u}" target="_blank" rel="noopener">Buka Sumber</a>`:`<i>Tautan tidak tersedia</i>`}</li>`}).join("")+"</ol>";show("s-src")}
+const srcBox=ids=>`<div class="src"><b>📚 Sumber referensi materi ini:</b><ul>${ids.map(id=>`<li>${esc(SRC[id].c)} ${SRC[id].u?`<a class="b2" href="${SRC[id].u}" target="_blank" rel="noopener">Buka Sumber</a>`:"<i>(tautan tidak tersedia)</i>"}</li>`).join("")}</ul></div>`;
+
+/* ===== VOLLEY LEARN: animasi langkah demi langkah ===== */
+let LI=0,LS={i:0,tt:.8,w:0,auto:true,from:null,to:null};
+const cur=()=>{const e=ease(Math.min(1,LS.tt/.8)),f=LS.from,t=LS.to;return{p:mix(f.p,t.p,e),b:mix(f.b,t.b,e),dx:f.dx+(t.dx-f.dx)*e,o:t.o&&f.o?mix(f.o,t.o,e):(t.o||f.o)}};
+function lgo(i,snap){const s=T[LI].steps[i],c=LS.from&&LS.to?cur():null;LS.i=i;LS.from=snap||!c?s:{p:c.p,b:c.b,dx:c.dx,o:c.o};LS.to=s;LS.tt=snap?.8:0;LS.w=0;rlc()}
+function openLearn(i){LI=i;LS={i:0,tt:.8,w:0,auto:true,from:null,to:null};show("s-learn");rl();lgo(0,true)}
+const lreplay=()=>{LS.auto=true;lgo(0,true);snd("jump")},lprev=()=>{LS.auto=false;lgo(Math.max(0,LS.i-1))},lnext=()=>{LS.auto=false;lgo(Math.min(T[LI].steps.length-1,LS.i+1))},lstep=i=>{LS.auto=false;lgo(i)};
+function rlc(){const n=T[LI].steps.length;$("cap").innerHTML=`<small>Langkah ${LS.i+1} dari ${n}</small><br>${T[LI].steps[LS.i].t}`;document.querySelectorAll(".stp").forEach((e,i)=>e.classList.toggle("on",i==LS.i))}
+function rl(){const m=T[LI];
+ $("lch").innerHTML=T.map((x,i)=>`<button class="${i==LI?"on":""} ${PF.learned.includes(i)?"dn":""}" onclick="openLearn(${i})">${x.ic} ${x.n}</button>`).join("");
+ const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ $("li").innerHTML=`<h2 style="color:var(--n)">${m.ic} ${m.n}</h2><p><b>Pengertian:</b> ${m.def}</p><p><b>Tujuan dan fungsi:</b> ${m.tuj}</p><p><b>Sikap awal:</b> ${m.awal}</p><b>Urutan pelaksanaan (ketuk untuk melihat langkahnya):</b><ol>${m.steps.map((s,i)=>`<li class="stp" onclick="lstep(${i})">${s.t}</li>`).join("")}</ol><b>⚠️ Kesalahan yang sering dilakukan:</b>${ul(m.kes)}<b>💡 Tips melakukan dengan benar:</b>${ul(m.tips)}${srcBox(m.src)}`;
+ $("lk").textContent=PF.learned.includes(LI)?"✔ Sudah dipelajari":"Tandai sudah dipelajari"}
+function mark(){const i=PF.learned.indexOf(LI);i<0?PF.learned.push(LI):PF.learned.splice(i,1);svpf();rl();rlc();if(i<0)snd("ok")}
+function lupd(dt){LS.tt+=dt;if(LS.tt>=.8){LS.w+=dt;if(LS.auto&&LS.w>1.8){if(LS.i<T[LI].steps.length-1)lgo(LS.i+1);else LS.auto=false}}}
+function lscene(c,t){if(!LS.to)return;const W=360,H=300,gy=270,m=T[LI];bg(c,W,H,gy,LI);net(c,m.nx,gy);
+ const q=cur(),px=m.px+q.dx;
+ if(m.opp&&q.o){c.save();c.translate(m.ox,0);c.scale(-1,1);pl(c,0,gy,1,q.o,"#2f80ed");c.restore()}
+ const J=pl(c,px,gy,1,q.p,"#ff7a1a"),bx=m.px+q.b[0],by=gy-56+q.b[1];ball(c,bx,by,11,bx*.05);
+ if(LS.tt<.55)return;const pm={h1:J.h1,h2:J.h2,kn:J.k,ft:J.f,hd:J.hd,ba:[bx,by],sh:J.sh,hp:J.h};
+ c.font="700 11px 'Trebuchet MS',sans-serif";c.textAlign="left";
+ (m.steps[LS.i].l||[]).forEach(([k,txt],i)=>{const a=pm[k],w=c.measureText(txt).width+16,x=6,y=8+i*24;
+  c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.moveTo(x+w,y+9);c.lineTo(a[0],a[1]);c.stroke();c.fillStyle="#ff3d71";c.beginPath();c.arc(a[0],a[1],4.5,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.5;c.stroke();
+  c.fillStyle="#fff";c.beginPath();c.roundRect(x,y,w,18,9);c.fill();c.fillStyle="#0b1f4d";c.fillText(txt,x+8,y+13)})}
+function hero(c,t){const W=360,H=300,gy=250,p=(t/1000%3.2)/3.2,q=p<.25?0:p<.6?ease((p-.25)/.35):1;
+ bg(c,W,H,gy,0,t);net(c,W/2,gy);pl(c,85,gy,1,mix(PA,PB,q),"#ff7a1a");
+ c.save();c.translate(W,0);c.scale(-1,1);pl(c,75,gy,1,mix(BR,BK,q),"#2f80ed");c.restore();
+ const b0=[125,gy-216],b1=[121,gy-164],b2=[250,gy-40],b=q<.5?mix(b0,b1,q*2):mix(b1,b2,q*2-1);ball(c,b[0],b[1]-(q>.5?Math.sin((q-.5)*2*Math.PI)*30:0),12,q*9)}
+
+/* ===== permainan: petunjuk, jeda, soal ===== */
+function pre(m){PM=m;$("pt").textContent=m=="run"?"🏃 VOLLEY RUNNER":"💥 SMASH THE ANSWER";
+ $("pi").innerHTML=m=="run"?`<p><b>Tujuan:</b> tangkap jawaban yang benar. Empat jawaban turun dari atas; jawaban yang menyentuh pemainmu dianggap dipilih.</p><ul><li>📱 HP: tahan tombol ◀ ▶, atau sentuh/geser pada lapangan.</li><li>💻 Laptop: tombol ← → atau A / D.</li><li>⏸ Jeda: tombol ⏸ atau tombol P.</li><li>Jawaban benar +10 poin dan ⭐. Salah +0 poin, penjelasan tampil.</li></ul>`:`<p><b>Tujuan:</b> smash bola ke target jawaban yang benar di lapangan lawan.</p><ul><li>📱 HP: sentuh target, atau sentuh tombol jawaban di bawah.</li><li>💻 Laptop: ← → untuk memilih (target bergaris kuning), Spasi untuk smash, atau tombol 1–4.</li><li>⏸ Jeda: tombol ⏸ atau tombol P.</li><li>Jawaban benar +10 poin dan ⭐. Salah +0 poin, penjelasan tampil.</li></ul>`;
+ $("plv").textContent="Level soal: "+LVN[SET.level+1]+" (ubah di menu) · 10 soal acak";show("s-pre")}
+function buildDeck(){const pool=Q.map((_,i)=>i).filter(i=>SET.level<0||Q[i][4]==SET.level);
+ return shuf(pool).slice(0,10).map(i=>{const [t,c,w,e,lv,tg]=Q[i],a=shuf([{t:c,k:1},...w.map(x=>({t:x,k:0}))]);return{t,o:a.map(x=>x.t),a:a.findIndex(x=>x.k),e,tg,lv}})}
+const hud=()=>$("hud").innerHTML=`<span>Soal ${Math.min(G.i+1,10)}/10</span><span>Skor ${G.right*10}</span><span>⭐ ${G.right}</span><button class="pbtn" onclick="pause(true)" aria-label="Jeda">⏸</button>`;
+function pause(on){if(!G||scr!="s-game")return;G.paused=on;$("ov-p").classList.toggle("on",on)}
+const wd=(c,t,x,y,w,fs)=>{c.font=`900 ${fs}px "Trebuchet MS",sans-serif`;while(c.measureText(t).width>w&&fs>9){fs--;c.font=`900 ${fs}px "Trebuchet MS",sans-serif`}c.fillText(t,x,y)};
+function newGame(m){G={m,deck:buildDeck(),log:[],i:0,right:0,wr:0,el:0,paused:false,st:"play",pt:[],sh:0,hop:0,x:200,vx:0,dir:1,kl:0,kr:0,tx:null,aim:0,pxs:70};music();$("ov-p").classList.remove("on");
+ $("ctl").innerHTML=m=="run"?`<button style="background:#2f80ed" onpointerdown="hold(-1,1)" onpointerup="hold(-1,0)" onpointerleave="hold(-1,0)" onpointercancel="hold(-1,0)" aria-label="Kiri">◀</button><button style="background:#e8590c" onpointerdown="hold(1,1)" onpointerup="hold(1,0)" onpointerleave="hold(1,0)" onpointercancel="hold(1,0)" aria-label="Kanan">▶</button>`:"";
+ show("s-game");nextQ()}
+function hold(d,on){if(!G)return;G.tx=null;if(d<0)G.kl=on;else G.kr=on}
+function nextQ(){G.q=G.deck[G.i];G.st="play";G.tx=null;$("fbk").hidden=true;$("qb").innerHTML=`<p>${G.q.t}</p>`;
+ if(G.m=="run")G.ry=-30;
+ else{G.dead=null;G.off=[];G.tps=shuf([[250,105],[335,155],[255,240],[335,285]]);G.rs=0;G.hit=0;G.tg=null;$("ctl").innerHTML=G.q.o.map((t,i)=>`<button style="background:${CL[i]};font-size:1rem" onclick="pickT(${i})">${esc(t)}</button>`).join("")}hud()}
+function nxt(){G.i++;G.i>=10?finish():nextQ()}
+function ans(i){const q=G.q,ok=i==q.a;G.st="fb";G.cr=q.a;G.sel=i;G.log.push({q,sel:i,ok});
+ if(ok){G.right++;snd("ok")}else{G.wr++;snd("bad");G.sh=.4}
+ const f=$("fbk");f.hidden=false;f.className=ok?"ok":"bad";
+ f.innerHTML=`<b>${ok?"Benar! +10 poin ⭐":"Belum tepat. +0 poin."}</b>${ok?"":` Jawaban benar: <b>${esc(q.o[q.a])}</b>.`} ${esc(q.e)}<br><button class="b" onclick="nxt()">${G.i==9?"Lihat hasil":"Soal berikutnya ▶"}</button>`;hud()}
+function burst(x,y){for(let i=0;i<16;i++)G.pt.push({x,y,vx:(Math.random()-.5)*260,vy:-Math.random()*240,l:1})}
+function drawPt(c,dt){G.pt=G.pt.filter(p=>p.l>0);G.pt.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt*1.1;c.globalAlpha=Math.max(0,p.l);c.fillStyle="#ffd23f";c.font="20px sans-serif";c.textAlign="center";c.fillText("★",p.x,p.y)});c.globalAlpha=1}
+function pickT(i){if(!G||G.m!="sm"||G.st!="play"||G.paused)return;G.st="smash";G.ts=0;G.tg=i;G.hit=0;G.rs=0;snd("jump")}
+addEventListener("keydown",e=>{if(!G||scr!="s-game")return;const k=e.key.toLowerCase();
+ if(k=="p"||k=="escape"){pause(!G.paused);return}if(G.paused)return;
+ if(G.m=="run"){if(k=="arrowleft"||k=="a")G.kl=1;if(k=="arrowright"||k=="d")G.kr=1}
+ else if(G.st=="play"){if(k=="arrowleft")G.aim=(G.aim+3)%4;if(k=="arrowright")G.aim=(G.aim+1)%4;if(k==" "||k=="enter")pickT(G.aim);const j="1234".indexOf(k);if(j>=0)pickT(j)}
+ if(k.startsWith("arrow")||k==" ")e.preventDefault()});
+addEventListener("keyup",e=>{if(!G)return;const k=e.key.toLowerCase();if(k=="arrowleft"||k=="a")G.kl=0;if(k=="arrowright"||k=="d")G.kr=0});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&G&&scr=="s-game")pause(true)});
+const gc=$("gc"),gx=gc.getContext("2d");let dn=false;
+const cpos=e=>{const r=gc.getBoundingClientRect();return[(e.clientX-r.left)*400/r.width,(e.clientY-r.top)*400/r.height]};
+gc.addEventListener("pointerdown",e=>{if(!G||G.paused)return;const [x,y]=cpos(e);
+ if(G.m=="run"){dn=true;G.tx=x;try{gc.setPointerCapture(e.pointerId)}catch(_){}}
+ else if(G.st=="play"){G.tps.forEach((p,i)=>{if(Math.abs(p[0]-x)<52&&Math.abs(p[1]+(G.off[i]||0)-y)<34)pickT(i)})}});
+gc.addEventListener("pointermove",e=>{if(dn&&G&&G.m=="run")G.tx=cpos(e)[0]});
+const pup=()=>{dn=false};gc.addEventListener("pointerup",pup);gc.addEventListener("pointercancel",pup);
+
+function runStep(dt,t){const c=gx,gy=345,x0=G.x;
+ if(G.kl||G.kr){G.tx=null;G.x+=(G.kr-G.kl)*240*dt}else if(G.tx!=null){const d=G.tx-G.x,s=300*dt;G.x+=Math.abs(d)<s?d:Math.sign(d)*s}
+ G.x=Math.max(35,Math.min(365,G.x));G.vx=dt?(G.x-x0)/dt:0;if(Math.abs(G.vx)>8)G.dir=G.vx>0?1:-1;
+ if(G.st=="play"){G.ry+=36*dt; // jawaban turun pelan, sekitar 8 detik
+  if(G.ry>=250){G.ry=250;const col=Math.min(3,G.x/100|0);if(col==G.q.a){G.hop=.9;burst(G.x,gy-120)}ans(col)}}
+ G.hop-=dt;G.sh-=dt;const o=G.q.o;
+ c.save();if(G.sh>0)c.translate((Math.random()-.5)*8,0);bg(c,400,400,gy,4);
+ for(let i=0;i<4;i++){c.fillStyle=CL[i]+"30";c.fillRect(i*100,0,100,gy)}
+ const fb=G.st=="fb";
+ for(let i=0;i<4;i++){c.globalAlpha=fb&&i!=G.cr&&i!=G.sel?.35:1;c.fillStyle=fb&&i==G.cr?"#1fb35a":fb&&i==G.sel?"#d23a2e":CL[i];
+  c.beginPath();c.roundRect(i*100+6,G.ry-24,88,48,14);c.fill();c.lineWidth=3;c.strokeStyle="#fff";c.stroke();
+  c.fillStyle="#fff";c.textAlign="center";wd(c,o[i],i*100+50,G.ry+6,76,19);c.globalAlpha=1}
+ const mvg=Math.abs(G.vx)>20,sw=Math.sin(t*.018);
+ const pose=G.hop>0?[0,12+Math.abs(Math.sin(G.hop*3.5))*26,170,175,170,175,5,-10,-5,-10]:mvg?[12,0,sw*50,sw*50+30,-sw*50,-sw*50+30,sw*45,sw*45-55,-sw*45,-sw*45-55]:[8,0,25,40,-10,10,12,-5,-8,-5];
+ c.save();c.translate(G.x,0);c.scale(G.dir,1);pl(c,0,gy,1,pose);c.restore();drawPt(c,dt);c.restore()}
+
+function smashStep(dt,t){const c=gx,gy=350,stand=gy-56,o=G.q.o,ok=G.tg==G.q.a;
+ const off=i=>G.st=="play"?(G.off[i]=Math.sin(t/(420-G.i*22)+i*2)*(4+G.i*2)):(G.off[i]||0);
+ G.sh-=dt;let pose=PA,px=G.pxs,bl=null,tp=null;const bi=[110,stand-160+5*Math.sin(t/300)];
+ if(G.tg!=null){const q=G.tps[G.tg];tp=[q[0],q[1]+(G.off[G.tg]||0)]}
+ if(G.st=="play"){G.pxs+=(70-G.pxs)*Math.min(1,dt*6);px=G.pxs;bl=bi}
+ else if(G.st=="smash"){G.ts+=dt;const s=G.ts;
+  if(s<.5){const q=ease(s/.5);px=70+45*q;pose=mix(PA,PB,q);bl=mix(bi,[px+36,stand-108],q)}
+  else{px=115;G.pxs=115;const f=Math.min(1,(s-.5)/.5);if(!G.hit){G.hit=1;snd("hit")}
+   pose=PB.slice();pose[1]=40*(1-f);const hp=[151,stand-108];bl=[hp[0]+(tp[0]-hp[0])*f,hp[1]+(tp[1]-hp[1])*f-Math.sin(f*Math.PI)*24];
+   if(f>=1){if(ok){bl=null;if(!G.rs){G.rs=1;G.dead=G.tg;burst(tp[0],tp[1])}}else{if(!G.rs){G.rs=1;G.sh=.4}bl=[tp[0],tp[1]+Math.min(1,s-1)**2*260]}}
+   if(s>=1.5)ans(G.tg)}}
+ c.save();if(G.sh>0)c.translate((Math.random()-.5)*8,0);bg(c,400,400,gy,3);net(c,200,gy);
+ G.tps.forEach((p,i)=>{if(G.dead===i)return;let x=p[0],y=p[1]+off(i);
+  if(G.st=="smash"&&G.tg==i&&G.rs&&!ok)x+=Math.sin(t/25)*4;
+  c.fillStyle=G.st=="fb"&&i==G.cr?"#1fb35a":CL[i];c.beginPath();c.roundRect(x-46,y-20,92,40,20);c.fill();c.lineWidth=4;c.strokeStyle=G.st=="play"&&G.aim==i?"#ffe14d":"#fff";c.stroke();
+  c.fillStyle="#fff";c.textAlign="center";wd(c,o[i],x,y+6,78,18)});
+ pl(c,px,gy,1,pose);if(bl)ball(c,bl[0],bl[1],11,t/150);drawPt(c,dt);c.restore()}
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+ if(scr=="s-intro")hero($("hc").getContext("2d"),ts);
+ else if(scr=="s-learn"){lupd(dt);lscene($("lc").getContext("2d"),ts)}
+ else if(scr=="s-game"&&G){const d=G.paused?0:dt;G.el+=d;G.m=="run"?runStep(d,ts):smashStep(d,ts)}
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+
+/* ===== hasil, evaluasi, rekomendasi ===== */
+function finish(){const sk=G.right*10,r=sk>=90?3:sk>=70?2:sk>=50?1:0,du=Math.round(G.el),nm=sk>=90?"Sangat baik":sk>=70?"Baik":sk>=50?"Cukup":"Perlu belajar lagi";
+ PF.stars+=r;PF.best[G.m]=Math.max(PF.best[G.m]||0,sk);PF.hist.unshift({d:new Date().toISOString(),m:G.m,l:SET.level,s:sk,b:G.right,w:G.wr,du,n:PF.id?PF.id.n:"",k:PF.id?PF.id.k:"",a:PF.id?PF.id.a:""});PF.hist=PF.hist.slice(0,30);svpf();
+ $("sc").textContent=sk;$("rst").textContent="⭐".repeat(r)+"☆".repeat(3-r);
+ $("rdet").innerHTML=`${PF.id?`Pemain: <b>${esc(PF.id.n)}</b> · Kelas ${esc(PF.id.k)} · No. ${esc(PF.id.a)}<br>`:""}Mode: <b>${G.m=="run"?"Volley Runner":"Smash the Answer"}</b> · Level: <b>${LVN[SET.level+1]}</b><br>Benar: <b>${G.right}</b> · Salah: <b>${G.wr}</b> · Bintang: <b>${r}</b> · Durasi: <b>${du} detik</b><br>Penilaian hasil belajar: <b>${nm}</b>`;
+ $("rmsg").textContent=sk>=90?"Luar biasa! Kamu siap untuk praktik besok!":sk>=70?"Bagus! Ulangi materi yang masih keliru agar sempurna.":sk>=50?"Cukup. Pelajari lagi materi yang disarankan di bawah.":"Ayo semangat! Buka materi yang disarankan lalu coba lagi.";
+ const tot={},wr={};G.log.forEach(x=>x.q.tg.forEach(t=>{tot[t]=(tot[t]||0)+1;if(!x.ok)wr[t]=(wr[t]||0)+1}));
+ const rec=Object.keys(wr).sort((a,b)=>wr[b]-wr[a]).slice(0,3);
+ $("rrec").innerHTML=`<h2 style="color:var(--n)">🎯 Rekomendasi belajar</h2>`+(rec.length?rec.map(t=>`<p>Kamu salah <b>${wr[t]}</b> dari ${tot[t]} soal tentang <b>${T[t].n}</b>.<br><button class="b" onclick="openLearn(${t})">Buka materi ${esc(T[t].n)}</button></p>`).join(""):`<p>Semua jawabanmu benar. Coba level yang lebih sulit atau ulangi materi untuk menguatkan ingatan.</p>`)
+  +`<b>Penguasaan materi pada permainan ini</b>`+Object.keys(tot).sort((a,b)=>a-b).map(t=>{const p=Math.round(100*(tot[t]-(wr[t]||0))/tot[t]);return `<div style="font-size:.8rem;margin-top:6px">${esc(T[t].n)}: ${p}%<div class="mb"><i style="width:${p}%"></i></div></div>`}).join("");
+ if(rec.length)LI=+rec[0];
+ const bad=G.log.filter(x=>!x.ok);
+ $("rwr").innerHTML=`<h2 style="color:var(--n)">❌ Soal yang salah</h2>`+(bad.length?bad.map(x=>`<div class="it bad rvi"><b>${esc(x.q.t)}</b><br>Jawabanmu: ${esc(x.q.o[x.sel])} · Benar: <b>${esc(x.q.o[x.q.a])}</b><br>${esc(x.q.e)}</div>`).join(""):"Tidak ada. Semua benar! 🎉");
+ $("rv").hidden=true;$("rv").innerHTML=`<h2 style="color:var(--n)">📖 Pembahasan semua soal</h2>`+G.log.map((x,i)=>`<div class="it ${x.ok?"ok":"bad"}">${i+1}. ${esc(x.q.t)}<br>Jawabanmu: ${esc(x.q.o[x.sel])} ${x.ok?"✅":"❌"} · Jawaban benar: <b>${esc(x.q.o[x.q.a])}</b><br>${esc(x.q.e)}</div>`).join("");
+ G.sum={sk,r,du,nm};show("s-res")}
+function shot(){const c=document.createElement("canvas");c.width=600;c.height=400;const x=c.getContext("2d"),s=G.sum;bg(x,600,400,300,2);
+ x.fillStyle="#ffffffee";x.beginPath();x.roundRect(40,30,520,340,24);x.fill();x.textAlign="center";x.fillStyle="#0b1f4d";
+ x.font="900 34px 'Arial Black',sans-serif";x.fillText("🏐 VOLLEY QUEST",300,82);x.font="700 16px sans-serif";x.fillText((G.m=="run"?"Volley Runner":"Smash the Answer")+" · Level "+LVN[SET.level+1],300,110);
+ x.fillStyle="#ff7a1a";x.font="900 96px 'Arial Black',sans-serif";x.fillText(String(s.sk),300,208);x.fillStyle="#0b1f4d";x.font="30px sans-serif";x.fillText("⭐".repeat(s.r)+"☆".repeat(3-s.r),300,252);
+ x.font="700 18px sans-serif";x.fillText(`Benar ${G.right} · Salah ${G.wr} · Durasi ${s.du} detik`,300,292);x.fillText("Penilaian: "+s.nm,300,320);if(PF.id){x.font="700 16px sans-serif";x.fillText(`${PF.id.n} · Kelas ${PF.id.k} · No. ${PF.id.a}`,300,344,480)}x.font="14px sans-serif";x.fillText(new Date().toLocaleString("id-ID"),300,362);
+ if(!c.toBlob){toast("Browser belum mendukung simpan gambar. Gunakan tangkapan layar.","bad");return}
+ c.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="hasil-volley-quest.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast("Gambar hasil disimpan (cek folder Unduhan).","ok")})}
+
+/* ===== PWA: hanya aktif bila dibuka lewat http/https ===== */
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.serviceWorker.ready.then(()=>{$("pwa").textContent="✅ Game sudah tersimpan di perangkat dan bisa dibuka tanpa internet."})}
+else $("pwa").textContent="ℹ️ File ini bisa dimainkan tanpa internet. Untuk memasangnya sebagai aplikasi, buka lewat alamat web (lihat petunjuk).";
+</script>
+</body></html>
